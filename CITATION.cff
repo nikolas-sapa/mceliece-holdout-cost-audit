@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this artifact, please cite it as below."
+title: "Arithmetic Audit and a Sharpened Affine Bound for the 2026 Hold-Out Cost Estimates for Classic McEliece"
+authors:
+  - family-names: Sapalidis
+    given-names: Nikolas
+year: 2026
+date-released: 2026-12-20
+version: 0.1.0
+repository-code: "https://github.com/nikolas-sapa/mceliece-holdout-cost-audit"
+url: "https://github.com/nikolas-sapa/mceliece-holdout-cost-audit"
+abstract: >-
+  Independent arithmetic audit of the 2026 Classic McEliece hold-out cost estimates,
+  including reproduction of GIJS ePrint 2026/1630 Tables 2 and 3, a sharpened affine
+  vector-length bound, and a minor formula erratum in Weis ePrint 2026/1984.
+license: CC-BY-4.0

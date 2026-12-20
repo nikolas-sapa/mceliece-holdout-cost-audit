@@ -1,0 +1,65 @@
+## 1. GIJS ePrint 2026/1630 Table 2
+mceliece348864: log2 T=114.16 (printed 114.16), log2 S=66.45 (printed 66.45)  PASS
+mceliece460896: log2 T=120.29 (printed 120.29), log2 S=69.54 (printed 69.54)  PASS
+mceliece6688128: log2 T=123.95 (printed 123.95), log2 S=71.37 (printed 71.37)  PASS
+mceliece6960119: log2 T=123.02 (printed 123.02), log2 S=70.91 (printed 70.91)  PASS
+mceliece8192128: log2 T=123.95 (printed 123.95), log2 S=71.37 (printed 71.37)  PASS
+Table 2: PASS
+
+## 2. GIJS ePrint 2026/1630 Table 3
+mceliece348864: largest system 2^39.57 x 2^40.21, log2 Trec=130.38 (printed 130.38)  PASS
+mceliece460896: largest system 2^47.11 x 2^47.88, log2 Trec=148.95 (printed 148.95)  PASS
+mceliece6688128: largest system 2^43.40 x 2^44.02, log2 Trec=141.28 (printed 141.28)  PASS
+mceliece6960119: largest system 2^43.08 x 2^43.70, log2 Trec=140.45 (printed 140.45)  PASS
+mceliece8192128: largest system 2^43.40 x 2^44.02, log2 Trec=141.60 (printed 141.60)  PASS
+Table 3: PASS
+
+## 3. Exhaustive check of GIJS Table 2 choices (d <= 60)
+mceliece348864: best N=107019374725935 (2^46.6049) at d=8, s=7, l=2503; printed d=8, s=7, l=2503  PASS
+mceliece460896: best N=710710907732046 (2^49.3363) at d=8, s=7, l=3086; printed d=8, s=7, l=3086  PASS
+mceliece6688128: best N=2198112362380935 (2^50.9652) at d=8, s=7, l=4709; printed d=8, s=7, l=4709  PASS
+mceliece6960119: best N=1648672081403490 (2^50.5502) at d=8, s=7, l=5109; printed d=8, s=7, l=5109  PASS
+mceliece8192128: best N=2198112362380935 (2^50.9652) at d=8, s=7, l=6213; printed d=8, s=7, l=6213  PASS
+GIJS optimality: PASS
+
+## 4. Classic McEliece team affine plaintext-recovery bounds (d <= 80)
+mceliece348864: improved-bound min V=2^114.0244, d=19, s=18, l=2222, k_l=498, delta=15; simple-bound min 2^114.2425
+mceliece460896: improved-bound min V=2^120.4876, d=19, s=18, l=2727, k_l=633, delta=40; simple-bound min 2^120.9108
+mceliece6688128: improved-bound min V=2^117.4813, d=18, s=17, l=4337, k_l=687, delta=82; simple-bound min 2^118.1084
+mceliece6960119: improved-bound min V=2^116.8004, d=18, s=17, l=4744, k_l=669, delta=46; simple-bound min 2^117.1797
+  team quoted tuple l=4744,d=18,s=17,delta=46, min 2^116.80: PASS
+mceliece8192128: improved-bound min V=2^117.4813, d=18, s=17, l=5841, k_l=687, delta=82; simple-bound min 2^118.1084
+Team affine bound arithmetic: PASS
+
+## 4b. Sharpened affine bound using the exact team lowered-jet count (d <= 200)
+mceliece348864: exact-lowered min 2^113.3173 at d=19, s=18, l=2235, k_l=485, delta=28
+mceliece460896: exact-lowered min 2^120.0153 at d=19, s=18, l=2738, k_l=622, delta=51
+mceliece6688128: exact-lowered min 2^117.1078 at d=18, s=17, l=4347, k_l=677, delta=92
+mceliece6960119: exact-lowered min 2^116.3789 at d=18, s=17, l=4755, k_l=658, delta=57
+  integer margin L-J = 61368870120039091703653983749062
+  delta-1 margin L-J_prev = -9357709435159474111004316499960
+  team cost formula: 2^265.52 -> 2^264.68 bit operations
+  sharpened mceliece6960119 tuple: OK
+mceliece8192128: exact-lowered min 2^117.1078 at d=18, s=17, l=5851, k_l=677, delta=92
+Sharpened affine count: OK
+
+## 5. Weis ePrint 2026/1984 Table 4
+mceliece348864: N=38.10 I=30.10 M=49.71 T=89.44 Tf=92.30 (printed 38.1 30.1 49.7 89.4 92.3)  PASS
+  V: printed formula 2^82.06, corrected +Lambda 2^81.85, table 2^81.8  MATCHES CORRECTED
+  Vf: printed formula 2^82.94, corrected +Lambda_f 2^82.42, table 2^82.4  MATCHES CORRECTED
+mceliece460896: N=40.79 I=32.80 M=52.32 T=95.44 Tf=98.35 (printed 40.8 32.8 52.3 95.4 98.3)  PASS
+  V: printed formula 2^87.44, corrected +Lambda 2^87.23, table 2^87.2  MATCHES CORRECTED
+  Vf: printed formula 2^88.29, corrected +Lambda_f 2^87.78, table 2^87.7  MATCHES CORRECTED
+mceliece6688128: N=42.08 I=34.08 M=53.64 T=98.39 Tf=101.31 (printed 42.1 34.1 53.6 98.4 101.3)  PASS
+  V: printed formula 2^90.01, corrected +Lambda 2^89.80, table 2^89.8  MATCHES CORRECTED
+  Vf: printed formula 2^90.88, corrected +Lambda_f 2^90.36, table 2^90.3  MATCHES CORRECTED
+mceliece6960119: N=41.75 I=33.75 M=53.30 T=97.63 Tf=100.55 (printed 41.7 33.8 53.3 97.6 100.5)  PASS
+  V: printed formula 2^89.35, corrected +Lambda 2^89.14, table 2^89.1  MATCHES CORRECTED
+  Vf: printed formula 2^90.21, corrected +Lambda_f 2^89.70, table 2^89.7  MATCHES CORRECTED
+mceliece8192128: N=42.08 I=34.08 M=53.64 T=98.39 Tf=101.31 (printed 42.1 34.1 53.6 98.4 101.3)  PASS
+  V: printed formula 2^90.01, corrected +Lambda 2^89.80, table 2^89.8  MATCHES CORRECTED
+  Vf: printed formula 2^90.88, corrected +Lambda_f 2^90.36, table 2^90.3  MATCHES CORRECTED
+Weis Table 4 N,I,M,T,Tf: PASS
+Weis Table 4 V,Vf: displayed formulas carry a spurious factor 2 on Lambda/Lambda_f; Table 4 matches +Lambda and +Lambda_f.
+
+OVERALL: ALL STRUCTURAL CHECKS PASS

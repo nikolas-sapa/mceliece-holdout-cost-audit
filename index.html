@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classic McEliece hold-out cost audit</title>
+<style>
+:root{--accent:#006bff;--ink:#111318;--muted:#5c6470;--line:#e3e7ee;--bg:#ffffff;--soft:#f6f8fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Geist,"Geist Sans",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
+main{max-width:880px;margin:0 auto;padding:56px 24px 72px}
+h1{font-size:clamp(2rem,4.5vw,3.4rem);line-height:1.08;letter-spacing:-0.035em;margin:0 0 18px;font-weight:650}
+.byline{color:var(--muted);font-size:1.05rem;margin-bottom:34px}
+.abstract{font-size:1.12rem;max-width:76ch;margin:0 0 32px}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 42px}
+.links a{display:inline-block;padding:10px 16px;border:1px solid var(--line);border-radius:10px;color:var(--ink);text-decoration:none;font-weight:560;background:var(--soft)}
+.links a.primary{background:var(--accent);border-color:var(--accent);color:white}
+.links a:hover{border-color:var(--accent)}
+section{border-top:1px solid var(--line);padding-top:26px;margin-top:26px}
+h2{font-size:1.2rem;letter-spacing:-0.01em;margin:0 0 12px}
+ul{padding-left:1.25rem;margin:0}
+li{margin:8px 0}
+code,pre{font-family:"SFMono-Regular",Consolas,monospace;font-size:.92em}
+code{background:var(--soft);padding:2px 6px;border-radius:5px}
+pre{background:var(--soft);padding:16px;border-radius:10px;overflow:auto}
+.note{color:var(--muted);font-size:.95rem}
+a{color:var(--accent)}
+footer{margin-top:48px;color:var(--muted);font-size:.92rem}
+</style>
+</head>
+<body>
+<main>
+<h1>Arithmetic Audit and a Sharpened Affine Bound for the 2026 Hold-Out Cost Estimates for Classic McEliece</h1>
+<div class="byline">Nikolas Sapalidis, independent researcher, Greece. 20 December 2026. Preprint draft, not peer reviewed.</div>
+<p class="abstract">Independent audit of the 2026 Classic McEliece hold-out cost estimates. Reproduces GIJS ePrint 2026/1630 Tables 2 and 3, verifies the Table 2 parameter choices, reproduces the Classic McEliece team affine bound, sharpens the affine vector-length minimum, and reports a minor formula erratum in Weis ePrint 2026/1984.</p>
+<div class="links">
+<a class="primary" href="paper/note.pdf">Read PDF</a>
+<a href="paper/note.tex">LaTeX source</a>
+<a href="code/audit.py">Audit checker</a>
+<a href="code/RESULTS.txt">Captured output</a>
+<a href="https://github.com/nikolas-sapa/mceliece-holdout-cost-audit">GitHub</a>
+</div>
+<section>
+<h2>Key results</h2>
+<ul>
+<li>GIJS ePrint 2026/1630 Tables 2 and 3 reproduce to the printed two decimals from the stated formulas.</li>
+<li>Exhaustive search over <code>d &lt;= 60</code> confirms the published Table 2 parameter choices minimise <code>N</code> under conditions (6) and (7).</li>
+<li>The Classic McEliece team affine bound reproduces, including <code>2^116.80</code> at <code>l=4744</code>, <code>d=18</code>, <code>s=17</code>, <code>delta=46</code> for <code>mceliece6960119</code>.</li>
+<li>The team bound uses affine length <code>C(k_l+d,d)</code>, not the homogeneous <code>C(k_l,d)</code> used by GIJS. It is not a like-for-like bound on the homogeneous key-recovery estimates in GIJS Table 3.</li>
+<li>Using the exact jet count for the team lowering profile sharpens the affine minimum for <code>mceliece6960119</code> from <code>2^116.80</code> to <code>2^116.38</code> at <code>l=4755</code>, <code>d=18</code>, <code>s=17</code>, <code>delta=57</code>.</li>
+<li>Under the team cost formula <code>10(n-k)2^d V^2</code>, the <code>mceliece6960119</code> plaintext-recovery estimate moves from <code>2^265.6</code> to <code>2^264.7</code> bit operations.</li>
+<li>Weis ePrint 2026/1984 Table 4 headline <code>T</code> and <code>Tf</code> reproduce. The displayed <code>V</code> and <code>Vf</code> formulas carry a spurious factor 2 on <code>Lambda</code> and <code>Lambda_f</code>; Table 4 matches the corrected formulas.</li>
+</ul>
+</section>
+<section>
+<h2>Reproduce</h2>
+<pre>python3 code/audit.py</pre>
+<p class="note">Expected final line: <code>OVERALL: ALL STRUCTURAL CHECKS PASS</code>. No third-party dependencies.</p>
+</section>
+<section>
+<h2>Scope</h2>
+<p class="note">This is an arithmetic, parameter-search, and cost-model audit. It does not test the heuristic assumptions at full size and does not claim a new attack, a key recovery, or a change in Classic McEliece security level.</p>
+</section>
+<footer>Code MIT. Text and data CC BY 4.0. Prepared with AI assistance; numerical claims checked by the artifact.</footer>
+</main>
+</body>
+</html>

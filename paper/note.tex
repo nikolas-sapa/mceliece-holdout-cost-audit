@@ -1,0 +1,247 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,float}
+\usepackage[hidelinks]{hyperref}
+\title{Arithmetic Audit and a Sharpened Affine Bound for the 2026 Hold-Out Cost Estimates for Classic McEliece}
+\author{Nikolas Sapalidis\\Independent researcher, Greece\\\texttt{nikolas.sapalidis@gmail.com}}
+\date{20 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The 2026 hold-out distinguisher of Ghoshal, Ishai, Jain, and Sun (GIJS) and its follow-up key-recovery estimates have produced a live disagreement about whether the attack beats generic decoding for Classic McEliece. This note checks the arithmetic and parameter searches behind the main concrete tables. We reproduce GIJS Tables 2 and 3 from the stated formulas, verify the Table 2 parameter choices by exhaustive search over the stated inequalities, and reproduce the Classic McEliece team's affine plaintext-recovery bound, including the quoted $2^{116.80}$ minimum for \texttt{mceliece6960119}. Using an exact lowered-jet count lowers the affine vector-length minimum by 0.37 to 0.71 bits. We also reproduce the headline cost columns of Weis's single-run table. One secondary discrepancy is found: the displayed $V$ and $V_f$ formulas in Weis carry an extra factor of two on the lower-order traffic terms; the printed table matches the formulas without that factor. The headline $T$ and $T_f$ numbers and the qualitative comparison are unchanged. This is an arithmetic and parameter-search audit, not a verification of the heuristic assumptions at full size.
+\end{abstract}
+
+\section{Scope and verdict}
+
+The question of whether the 2026 hold-out attacks change Classic McEliece's security level has several layers: the algebraic distinguisher, the heuristic recovery algorithms, the solver assumptions, and the cost model. This note addresses only the parts that can be checked exactly from the published formulas and integers.
+
+The verdict is narrow:
+\begin{itemize}
+\item The printed numbers in GIJS Tables 2 and 3 are reproducible to the printed precision from the paper's own formulas.
+\item The GIJS Table 2 parameter choices are the minimisers of the stated objective under the stated inequalities, for the searched range.
+\item The Classic McEliece team's affine-bound arithmetic is also reproducible, but it uses the affine vector length $\binom{k_\ell+d}{d}$, not the homogeneous length $\binom{k_\ell}{d}$ used in the GIJS distinguisher. The two numbers answer different parameter questions.
+\item Weis's headline $T$ and $T_f$ columns reproduce. His displayed $V$ and $V_f$ formulas have a spurious factor 2 on the lower-order traffic terms; Our Table~\ref{tab:weis} reproduces the corrected formulas.
+\end{itemize}
+No statement is made here about whether a full-size key can be recovered, whether the heuristic assumptions hold, or which side of the cost-model debate should prevail.
+
+\section{GIJS distinguisher and recovery tables}
+
+We implemented the formulas of GIJS \cite{GIJS26} directly with exact integers and standard binary logarithms. For the distinguisher, the data are
+\begin{equation}
+N=\binom{k_\ell}{d},\qquad
+J=(n_\ell-k_\ell-1)\sum_{r=0}^{s-1}\binom{k_\ell}{r},\qquad
+\tilde N=J+\lceil 2\log_2 N\rceil .
+\end{equation}
+The solver block sizes are $b_R=\mu_0+\Delta+1$ and $b_L=b_R+2(\lceil\log_2\tilde N\rceil+\delta)$ with $\mu_0=572$, $\Delta=16$, $\delta=18$. The expected preconditioner sparsity is Eberly's
+\begin{equation}
+\mathbb E[Z]=(N+J)\left(\sum_{i=1}^{J}\min\left\{\frac12,\frac{3\log_2 N}{i}\right\}+\frac{\lceil 2\log_2 N\rceil}{2}\right).
+\end{equation}
+We use the paper's $K_{\mathrm{lin}}$, $T_{\mathrm{mv}}$, $T_{\mathrm{lin}}$ and $S_{\mathrm{lin}}$ formulas verbatim. Table~\ref{tab:gijs2} compares the result with the printed values.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+parameter set & printed $\log_2 T$ & reproduced & printed $\log_2 S$ & reproduced \\
+\midrule
+\texttt{mceliece348864} & 114.16 & 114.16 & 66.45 & 66.45 \\
+\texttt{mceliece460896} & 120.29 & 120.29 & 69.54 & 69.54 \\
+\texttt{mceliece6688128} & 123.95 & 123.95 & 71.37 & 71.37 \\
+\texttt{mceliece6960119} & 123.02 & 123.02 & 70.91 & 70.91 \\
+\texttt{mceliece8192128} & 123.95 & 123.95 & 71.37 & 71.37 \\
+\bottomrule
+\end{tabular}
+\caption{GIJS Table 2 reproduction. All values agree to two decimals.}
+\label{tab:gijs2}
+\end{table}
+
+For the baseline recovery table, we use the stated profiles, verify the shortfall identity, and evaluate the largest locator-system dimensions from the equations.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+parameter set & printed system & reproduced system & printed $\log_2 T_{\mathrm{rec}}$ & reproduced \\
+\midrule
+\texttt{mceliece348864} & $2^{39.57}\times2^{40.21}$ & $2^{39.57}\times2^{40.21}$ & 130.38 & 130.38 \\
+\texttt{mceliece460896} & $2^{47.11}\times2^{47.88}$ & $2^{47.11}\times2^{47.88}$ & 148.95 & 148.95 \\
+\texttt{mceliece6688128} & $2^{43.40}\times2^{44.02}$ & $2^{43.40}\times2^{44.02}$ & 141.28 & 141.28 \\
+\texttt{mceliece6960119} & $2^{43.08}\times2^{43.70}$ & $2^{43.08}\times2^{43.70}$ & 140.45 & 140.45 \\
+\texttt{mceliece8192128} & $2^{43.40}\times2^{44.02}$ & $2^{43.40}\times2^{44.02}$ & 141.60 & 141.60 \\
+\bottomrule
+\end{tabular}
+\caption{GIJS Table 3 reproduction. All values agree to two decimals.}
+\label{tab:gijs3}
+\end{table}
+
+\section{Parameter optimality}
+
+GIJS choose $(\ell,d,s)$ by minimising $N=\binom{k_\ell}{d}$ subject to the reconstruction condition
+\begin{equation}
+s(n_\ell-1)>d(n_\ell-2t-1)
+\end{equation}
+and the kernel condition
+\begin{equation}
+(n_\ell-k_\ell-1)\sum_{r=0}^{s-1}\binom{k_\ell}{r}<\binom{k_\ell}{d}.
+\label{eq:kernel}
+\end{equation}
+For fixed $(d,s)$, the left side of \eqref{eq:kernel} grows more slowly than the right side once $k_\ell$ is above the relevant threshold, so the first feasible $k_\ell$ gives the smallest $N$.
+We searched all $2\le d\le 60$ and all $1\le s<d$, checking every feasible $k_\ell$ up to $k$.
+For all five parameter sets the unique minimiser is the published choice $(d,s)=(8,7)$ with $\ell=2503,3086,4709,5109,6213$ respectively.
+The published Table 2 choices achieve this minimum in the searched range.
+
+\section{The Classic McEliece team's affine bound}
+
+The Classic McEliece team's public reply \cite{Team26} states a different numerical test. Its plaintext-recovery constraints are
+\begin{align}
+d&>s,\\
+s(n-\ell-t-1)&>d(n-\ell-2t-1),\\
+\binom{k-\ell+d}{d}\ge \mathrm{veclen}&>(n-k-2)\binom{k-\ell+s}{s-1},
+\end{align}
+with the sharper right-hand side
+\begin{equation}
+(n-k-1-\delta)\binom{k-\ell+s}{s-1}+(\delta-1)\binom{k-\ell+s-1}{s-2},
+\label{eq:teamsharp}
+\end{equation}
+where $\delta=s(n-\ell-t-1)-d(n-\ell-2t-1)$.
+
+We searched all $2\le d\le 80$, all $1\le s<d$, and all feasible $k_\ell=k-\ell$.
+Table~\ref{tab:team} lists the smallest affine length under the sharper bound.
+Here $L$ denotes the left side of inequality (7), the upper bound on $\mathrm{veclen}$. For \texttt{mceliece6960119} the smallest feasible $L$ is $2^{116.8004}$ at $\ell=4744$, $d=18$, $s=17$, $\delta=46$.
+The team quotes $2^{116.80}$ for this tuple.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+parameter set & $d$ & $s$ & $\ell$ & $k_\ell$ & $\delta$ & $\log_2\mathrm{veclen}$ \\
+\midrule
+\texttt{mceliece348864} & 19 & 18 & 2222 & 498 & 15 & 114.0244 \\
+\texttt{mceliece460896} & 19 & 18 & 2727 & 633 & 40 & 120.4876 \\
+\texttt{mceliece6688128} & 18 & 17 & 4337 & 687 & 82 & 117.4813 \\
+\texttt{mceliece6960119} & 18 & 17 & 4744 & 669 & 46 & 116.8004 \\
+\texttt{mceliece8192128} & 18 & 17 & 5841 & 687 & 82 & 117.4813 \\
+\bottomrule
+\end{tabular}
+\caption{Affine vector length for the team bound.}
+\label{tab:team}
+\end{table}
+
+The key point is the space being counted.
+The GIJS distinguisher uses homogeneous multilinear polynomials of degree exactly $d$, with $\binom{k_\ell}{d}$ coefficients.
+The team instead counts $\binom{k_\ell+d}{d}$ coefficients.
+For the quoted \texttt{mceliece6960119} tuple,
+\[
+\binom{669+18}{18}=2^{116.8034},\qquad \binom{669}{18}=2^{116.1051}.
+\]
+The affine count is $1.6226$ times the homogeneous count at this tuple. The team inequality holds at the affine length and does not hold at the homogeneous length.
+The team arithmetic is correct for its stated affine formulation, but $2^{116.80}$ is not the same quantity as the GIJS Table 2 distinguisher dimension $2^{50.55}$. Comparing the two numbers directly would mix polynomial spaces and parameter regimes. It also does not by itself bound the homogeneous recovery algorithms in GIJS Sections 6 and 7, which use different polynomial spaces and a different recovery mechanism. The affine calculation is therefore evidence about the affine formulation the team states, not a like-for-like lower bound on the GIJS Table 3 key-recovery estimates.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\begin{tabular}{lll}
+\toprule
+algorithm & polynomial space & cost, 6960119 \\
+\midrule
+GIJS distinguisher (Table 2) & homogeneous, $d=8$ & $2^{123.02}$ bit operations \\
+GIJS recovery (Table 3) & homogeneous kernel, $d=7$ & $2^{140.45}$ bit operations (heuristic) \\
+Team affine recovery & affine, $d=18$ & $2^{265.6}$ bit operations (generous $\mathbb F_2$ model) \\
+Sharpened affine count & affine, $d=18$ & $2^{264.7}$ bit operations \\
+\bottomrule
+\end{tabular}
+\caption{Three different algorithms behind the dispute. The team affine bound is not a bound on the GIJS Table 3 key-recovery estimate.}
+\label{tab:algmap}
+\end{table}
+
+
+\subsection{Sharpening the condition count}
+
+The team bound \eqref{eq:teamsharp} is an upper bound on the number of jet conditions. The team allows order $s-1$ at $\min(n-k,\delta)-1$ points. For $\delta\le n-k$, the exact count for that profile is
+\begin{equation}
+J_{\mathrm{low}}=(n-k-1-\delta)\binom{k_\ell+s-1}{s-1}+(\delta-1)\binom{k_\ell+s-2}{s-2}.
+\label{eq:lowcount}
+\end{equation}
+Here $\sum_{r=0}^{s-1}\binom{k_\ell+r-1}{r}=\binom{k_\ell+s-1}{s-1}$ counts the Hasse jet conditions at a multiplicity-$s$ point. This uses the same $n-k-2$ column convention as the team and replaces only the two upper-bound binomials by the exact jet counts. It is smaller than the right-hand side of \eqref{eq:teamsharp}. The same exact jet count appears in the artifact of Saarinen \cite{Sa26}; here we apply it to the team vector-length bound. Replacing the upper bound by \eqref{eq:lowcount} and searching all $2\le d\le 200$, all $1\le s<d$, and all feasible $k_\ell$ gives a smaller affine vector length for every parameter set. Table~\ref{tab:sharp} lists the results.
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+parameter set & $d$ & $s$ & $\ell$ & $k_\ell$ & $\delta$ & $\log_2 L$ \\
+\midrule
+\texttt{mceliece348864} & 19 & 18 & 2235 & 485 & 28 & 113.3173 \\
+\texttt{mceliece460896} & 19 & 18 & 2738 & 622 & 51 & 120.0153 \\
+\texttt{mceliece6688128} & 18 & 17 & 4347 & 677 & 92 & 117.1078 \\
+\texttt{mceliece6960119} & 18 & 17 & 4755 & 658 & 57 & 116.3789 \\
+\texttt{mceliece8192128} & 18 & 17 & 5851 & 677 & 92 & 117.1078 \\
+\bottomrule
+\end{tabular}
+\caption{Smaller affine lengths from the exact count for the team profile \eqref{eq:lowcount}.}
+\label{tab:sharp}
+\end{table}
+
+For \texttt{mceliece6960119} the exact-lowered optimum is $2^{116.3789}$ at $\ell=4755$, $d=18$, $s=17$, $\delta=57$, about $0.42$ bits below the team upper-bound figure. The integer margin is thin: $\delta=57$ satisfies $L>J_{\mathrm{low}}$, while $\delta=56$ does not. Across the five sets the improvement is 0.37 to 0.71 bits, or 0.75 to 1.41 bits in cost if the attack cost scales with the square of the vector length as the team argues. Under the team's own cost formula $10(n-k)2^d V^2$, this lowers their mceliece6960119 plaintext-recovery estimate from $2^{265.6}$ to $2^{264.7}$ bit operations. It sharpens the affine estimate but does not make that estimate cheaper than the homogeneous distinguisher.
+
+\section{Weis single-run table}
+
+We implemented Appendix E of \cite{Wei26} for the single-run parameters $(d,s)=(7,6)$, $b=256$, with $P=n-k+1$ points and $J=P\sum_{u=0}^{5}\binom{k_\ell}{u}$. Table~\ref{tab:weis} compares the printed columns with the formulas. The columns $N,I,M,T,T_f$ reproduce within one-decimal rounding.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabular}{lrrrrrrrr}
+\toprule
+parameter set & $\log_2 N$ & $\log_2 I$ & $\log_2 M$ & $\log_2 T$ & $\log_2 T_f$ & $V$ formula & $V$ corrected & $V_f$ formula/corrected \\
+\midrule
+\texttt{mceliece348864} & 38.1 & 30.1 & 49.7 & 89.4 & 92.3 & 82.06 & 81.85 & 82.94 / 82.42 \\
+\texttt{mceliece460896} & 40.8 & 32.8 & 52.3 & 95.4 & 98.3 & 87.44 & 87.23 & 88.29 / 87.78 \\
+\texttt{mceliece6688128} & 42.1 & 34.1 & 53.6 & 98.4 & 101.3 & 90.01 & 89.80 & 90.88 / 90.36 \\
+\texttt{mceliece6960119} & 41.7 & 33.8 & 53.3 & 97.6 & 100.5 & 89.35 & 89.14 & 90.21 / 89.70 \\
+\texttt{mceliece8192128} & 42.1 & 34.1 & 53.6 & 98.4 & 101.3 & 90.01 & 89.80 & 90.88 / 90.36 \\
+\bottomrule
+\end{tabular}
+\caption{Weis Table 4 reproduction. ``Formula'' uses the literal displayed $2\Lambda$ and $2\Lambda_f$; ``corrected'' uses $\Lambda$ and $\Lambda_f$.}
+\label{tab:weis}
+\end{table}
+
+The discrepancy is simple. Appendix E defines
+\[
+\Lambda=\frac14\binom d2 P\sum_{j}\binom{k_\ell}{j}+\cdots,\qquad
+\Lambda_f=\binom d2 P\sum_{j}\binom{k_\ell}{j}+\cdots,
+\]
+with $j\in\{d-2,d-4,\dots\}$. The displayed traffic formulas are
+\[
+V=Ib\left[2\binom d2 N+2\Lambda\right],\qquad
+V_f=Ib\left[2\binom d2 N+2\Lambda_f\right].
+\]
+Literal evaluation gives the ``formula'' values in Table~\ref{tab:weis}, up to half a bit above the table. The table entries instead match
+\[
+V=Ib\left[2\binom d2 N+\Lambda\right],\qquad
+V_f=Ib\left[2\binom d2 N+\Lambda_f\right].
+\]
+Thus the displayed $V$ and $V_f$ formulas contain a spurious factor 2 on the lower-order traffic term.
+The $T$ and $T_f$ formulas are unaffected, and the main cost comparison does not change. Weis's published per-access table matches the corrected $V_f$; using the literal formula would raise the $\gamma=1/2$ estimates by 0.49 to 0.50 bits.
+\section{What this settles and what it does not}
+
+The arithmetic in the main GIJS tables is reproducible. The parameter search in GIJS Table 2 is optimal under the stated constraints.
+The team's affine bound is arithmetically reproducible, and using the exact lowered-jet count sharpens its mceliece6960119 vector-length minimum from $2^{116.80}$ to $2^{116.38}$.
+It counts a different space from the homogeneous GIJS distinguisher.
+The Weis headline operation counts are reproducible, with a secondary traffic-formula erratum.
+
+This note does not test the four heuristic assumptions in \cite{Wei26}, the rank and interpolation conjectures in \cite{GIJS26}, or the full-size linear-algebra runs. Those are the actual load-bearing claims for key recovery. It also does not adjudicate the cost-model disagreement between Boolean-circuit operation counts, fixed circuits, and memory-charged models, or the team's three modeling assumptions about using $\mathbb F_2$, shortening at arbitrary positions, and skipping systematic constraints for general homogeneous polynomials. Our sharpening stays inside the team's generous $\mathbb F_2$ model; if the $\mathbb F_q$ objection holds, the vector length gains a further factor of $m$.
+What it does show is that the numerical tables themselves are not where the dispute should be fought, with the one minor exception noted above.
+
+\paragraph{Artifact.} The checker is \texttt{audit.py}; it uses only the Python standard library and prints \texttt{ALL STRUCTURAL CHECKS PASS}. The captured output is \texttt{RESULTS.txt}.
+
+\begin{thebibliography}{9}
+\bibitem{GIJS26} A. Ghoshal, Y. Ishai, A. Jain, and N. Sun. Quasipolynomial Cryptanalysis of the McEliece Cryptosystem (or: PIR Meets McEliece). IACR Cryptology ePrint Archive, Report 2026/1630, revision 2026-12-16. \url{https://eprint.iacr.org/2026/1630}.
+\bibitem{Team26} Classic McEliece team. Public reply on the NIST pqc-forum, 2026-08-21. \url{https://groups.google.com/a/list.nist.gov/g/pqc-forum/c/2kfyUnLObWQ/m/VajwIznSAAAJ}.
+\bibitem{Wei26} S. A. Weis. Improving GIJS Key Recovery for Classic McEliece. IACR Cryptology ePrint Archive, Report 2026/1984, version 0.5, October 2026. \url{https://eprint.iacr.org/2026/1984}.
+\bibitem{Sa26} M.-J. O. Saarinen. Bit Operation Cost of ``Holdout'' Key-Recovery Attacks Against Classic McEliece. IACR Cryptology ePrint Archive, Report 2026/1786, 2026. \url{https://eprint.iacr.org/2026/1786}.
+\end{thebibliography}
+\end{document}
